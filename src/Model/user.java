@@ -1,3 +1,5 @@
+package Model;
+
 public abstract class user {
     private int ID;
     private String firstName;
