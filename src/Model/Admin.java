@@ -1,3 +1,5 @@
+package Model;
+
 public class Admin extends user {
     public Admin() {
         super();
@@ -12,5 +14,4 @@ public class Admin extends user {
         System.out.println("6. Show Rents");
         System.out.println("7. Quit\n");
     }
-
 }
