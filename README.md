@@ -1,38 +1,45 @@
-﻿# Car Rental System
+# Car Rental System
 
-A beginner Java project for a car rental management system. This project is currently in the early object-oriented design stage and follows this tutorial reference:
+A Java car rental management system project built as an IntelliJ IDEA project. The codebase currently contains the domain model classes, menu definitions for admins and clients, a controller operation scaffold, and an initial database connection class.
 
-https://youtu.be/3lTxK8kLp0c?si=AXFiKocnd9h6VCZU
-
-## Current Progress
-
-The code written so far defines the basic classes needed for a car rental system:
-
-- `user`: An abstract base class for system users.
-- `Admin`: A user type with an admin menu.
-- `client`: A user type for customers.
-- `car`: A model class for storing car details.
-
-At this stage, the project does not yet include the main application runner, login flow, car storage, booking/rental logic, or database/file persistence.
+The project is still under active development and does not yet include a complete runnable application flow.
 
 ## Project Structure
 
 ```text
 CarRentalSystem/
 ├── src/
-│   ├── Admin.java
-│   ├── car.java
-│   ├── client.java
-│   └── user.java
+│   ├── Controller/
+│   │   └── AddNewAdmin.java
+│   └── Model/
+│       ├── Admin.java
+│       ├── Database.java
+│       ├── Operation.java
+│       ├── Rent.java
+│       ├── car.java
+│       ├── client.java
+│       └── user.java
 ├── .gitignore
-└── CarRentalSystem.iml
+├── CarRentalSystem.iml
+└── README.md
 ```
 
-## Classes Implemented
+## Current Features
 
-### `user`
+- User model hierarchy with a shared abstract `user` base class.
+- Admin menu options for managing cars, admins, and rentals.
+- Client menu options for viewing, renting, returning, and managing rentals.
+- Car model with basic vehicle details and availability tracking.
+- Rent model for rental records, timestamps, rental duration, totals, and status.
+- Operation interface for controller actions.
+- Add-new-admin controller scaffold.
+- Database connection scaffold targeting a local MySQL database.
 
-`user` is an abstract class that stores common user information:
+## Implemented Classes
+
+### `Model.user`
+
+Abstract base class for application users. It stores common user details:
 
 - ID
 - first name
@@ -41,17 +48,17 @@ CarRentalSystem/
 - phone number
 - password
 
-It also declares the abstract method:
+It also defines:
 
 ```java
 public abstract void showList();
 ```
 
-This method is intended to be implemented differently by each user type.
+Each user type implements this method to print its available menu options.
 
-### `Admin`
+### `Model.Admin`
 
-`Admin` extends `user` and implements `showList()` by printing admin menu options such as:
+Extends `user` and prints admin actions:
 
 - Add new car
 - View cars
@@ -61,13 +68,20 @@ This method is intended to be implemented differently by each user type.
 - Show rents
 - Quit
 
-### `client`
+### `Model.client`
 
-`client` extends `user`. It currently overrides `getID()` and `showList()`, but the client menu is not implemented yet.
+Extends `user` and prints client actions:
 
-### `car`
+- View cars
+- Rent car
+- Return car
+- Show my rents
+- Edit my data
+- Quit
 
-`car` stores basic vehicle details:
+### `Model.car`
+
+Stores vehicle information:
 
 - ID
 - model
@@ -77,43 +91,93 @@ This method is intended to be implemented differently by each user type.
 - price
 - availability status
 
-It includes getter and setter methods for these fields.
+### `Model.Rent`
+
+Represents a rental record. It stores:
+
+- rental ID
+- user
+- car
+- rental date and time
+- rental duration in hours
+- total amount
+- rental status
+
+Dates are formatted with:
+
+```text
+dd/MM/yyyy HH:mm:ss
+```
+
+### `Model.Database`
+
+Contains the database connection configuration for a local MySQL database:
+
+```text
+jdbc:mysql://localhost/carrentalsystem
+```
+
+Current configured credentials:
+
+```text
+username: user
+password: 1#2#3#
+```
+
+This class is intended to create a JDBC connection and expose a statement object for database operations.
+
+### `Model.Operation`
+
+Defines a common controller operation contract:
+
+```java
+void operation(Database database, Scanner s, user user);
+```
+
+Controller classes can implement this interface to perform actions with the database, scanner input, and active user.
+
+### `Controller.AddNewAdmin`
+
+Implements `Operation` and currently provides an empty scaffold for adding a new admin.
 
 ## Requirements
 
 - Java JDK
-- IntelliJ IDEA or any Java IDE
-
-The project was created as an IntelliJ IDEA Java project.
+- IntelliJ IDEA or another Java IDE
+- MySQL Server, if working on database-backed functionality
+- MySQL JDBC driver configured on the project classpath
 
 ## How to Open
 
 1. Clone the repository.
-2. Open the folder in IntelliJ IDEA.
-3. Make sure the JDK is configured in project settings.
-4. Continue development from the classes inside `src/`.
+2. Open the project folder in IntelliJ IDEA.
+3. Configure the project JDK.
+4. If using database functionality, create a local MySQL database named `carrentalsystem`.
+5. Add the MySQL JDBC driver to the project dependencies.
+6. Update the database username and password in `src/Model/Database.java` if needed.
 
 ## Current Limitations
 
-- No `main` method exists yet.
-- No rental process is implemented yet.
-- No list, array, database, or file storage is implemented yet.
-- `client.showList()` is still empty.
-- `user` has `getEmail()` but no `setEmail()` method yet.
+- No `main` class or application entry point is implemented yet.
+- The login flow is not implemented yet.
+- Car CRUD operations are not implemented yet.
+- Rental and return workflows are not implemented yet.
+- `AddNewAdmin` is currently an empty controller scaffold.
+- Database table schema and SQL operations are not included yet.
 - Class names such as `user`, `client`, and `car` use lowercase names. Java convention recommends `User`, `Client`, and `Car`.
-- Admin menu numbering starts with `Add New Car` without showing `1.`.
+- `user` exposes `getEmail()` but does not yet include a `setEmail()` method.
 
-## Next Development Steps
+## Suggested Next Steps
 
-- Add a main class to start the application.
-- Complete the client menu.
-- Add email setter support in `user`.
-- Rename classes using Java naming conventions.
-- Add logic to store and manage cars.
-- Add rental and return functionality.
+- Add a `Main` class to start the application.
+- Fix package imports and compile errors as development continues.
+- Implement controller operations for admin and client actions.
+- Add SQL schema creation scripts for the MySQL database.
+- Implement database read/write methods.
 - Add validation for user input.
-- Add persistence using files or a database.
+- Rename classes to follow Java naming conventions.
+- Add automated tests for model and controller behavior.
 
 ## Status
 
-This repository currently represents the initial model/class setup phase of the car rental system.
+This repository currently represents the model and controller scaffold phase of the car rental system.
